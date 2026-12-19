@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "العاني للفلاتر | Al Ani Filter — فلاتر أصلية ومطابقة هندسية",
+  title: "العاني للفلاتر | Alani Filter — فلاتر أصلية ومطابقة هندسية",
   description: "الرائد في فلاتر المحركات الأصلية للسيارات والشاحنات والمولدات والمعدات الثقيلة في العراق • مطابقة دقيقة لكافة الماركات العالمية (Mann, Perkins, Fleetguard, Donaldson, ASAS, MAK)",
 };
 

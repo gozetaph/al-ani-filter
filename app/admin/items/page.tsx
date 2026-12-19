@@ -409,7 +409,7 @@ export default function AdminStockItemsPage() {
                 </tr>
               ) : (
                 filteredItems.map((item) => {
-                  const pNum = item.part_number || item.title || "AL-ANI";
+                  const pNum = item.part_number || item.title || "Alani";
                   const isMann = (item.description || "").includes("Mann") || (item.title || "").includes("Mann");
                   return (
                     <tr key={item.id} className="hover:bg-neutral-900/50 transition">

@@ -290,4 +290,4 @@ create policy "Allow update on faqs"
 create policy "Allow delete on faqs"
   on public.faqs for delete
   to authenticated
-  using (public.is_admin());
+r  using (public.is_admin());

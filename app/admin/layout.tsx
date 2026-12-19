@@ -142,7 +142,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Image src="/logo_a_trans.png" alt="A" width={24} height={24} className="h-6 w-auto object-contain" />
             </div>
             <div className="text-left">
-              <h1 className="text-base font-bold text-white tracking-tight">AL ANI FILTERS</h1>
+              <h1 className="text-base font-bold text-white tracking-tight">Alani FILTERS</h1>
               <p className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider">Control Panel</p>
             </div>
           </div>

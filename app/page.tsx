@@ -33,6 +33,7 @@ export default function HalcyonStorefrontPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
 
   // Dynamic FAQs from Admin / Supabase
   const [faqs, setFaqs] = useState<FAQItem[]>(initialFaqs);
@@ -145,6 +146,19 @@ export default function HalcyonStorefrontPage() {
     return matchesCategory && matchesSearch;
   });
 
+  const ITEMS_PER_PAGE = 24;
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedProducts = filteredProducts.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  const handlePageChange = (page: number) => {
+    const nextPage = Math.max(1, Math.min(page, totalPages));
+    setCurrentPage(nextPage);
+    triggerHaptic("light");
+    document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   // Helper to extract or format cross-reference brands for a product
   const getProductBrands = (product: Product) => {
     if (product.other_brands && product.other_brands.length > 0) {
@@ -180,7 +194,7 @@ export default function HalcyonStorefrontPage() {
     // Default fallback brand representation
     const pNum = product.part_number || product.title.split(" ").pop() || "";
     return [
-      { brand: "AL ANI", code: pNum },
+      { brand: "Alani", code: pNum },
       { brand: "مطابقة فنية", code: "متوفر حسب الطلب" },
     ];
   };
@@ -260,8 +274,8 @@ export default function HalcyonStorefrontPage() {
               <span className="font-extrabold text-sm sm:text-base tracking-tight leading-none text-[#111111]">
                 العاني للفلاتر
               </span>
-              <span className="text-[9px] font-mono-code text-neutral-500 uppercase tracking-wider">
-                AL ANI FILTERS • CATALOG
+              <span className="text-[9px] font-mono-code text-neutral-500 tracking-wider">
+                Alani FILTERS • CATALOG
               </span>
             </div>
           </Link>
@@ -346,43 +360,29 @@ export default function HalcyonStorefrontPage() {
       {/* ========================================================== */}
       {/* 3. HERO SECTION (العاني للفلاتر)                           */}
       {/* ========================================================== */}
-      <section className="relative w-full h-[85vh] md:h-screen overflow-hidden bg-neutral-950 flex flex-col justify-between">
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster="/hero_engine_poster.jpg"
-            className="w-full h-full object-cover scale-105 transform motion-safe:animate-subtleZoom opacity-75"
-          >
-            <source src="/hero_engine.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/60" />
-        </div>
-
+      <section className="relative w-full min-h-[85vh] md:min-h-screen bg-[#004bb5] flex flex-col justify-between">
         {/* Hero Top Title */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-12 sm:pt-20 w-full text-right">
           <h1 className="text-white text-5xl sm:text-7xl lg:text-9xl font-black tracking-tight leading-[0.98]">
             العاني للفلاتر
-            <span className="block text-xl sm:text-3xl lg:text-4xl font-sans font-bold text-neutral-300 mt-4 tracking-normal">
+            <span className="block text-xl sm:text-3xl lg:text-4xl font-sans font-bold text-white/90 mt-4 tracking-normal">
               فلاتر أصلية. أداء يدوم لأقسى الظروف.
             </span>
           </h1>
         </div>
 
-        {/* Hero Bottom: Multi-brand Caption */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pb-12 sm:pb-16 w-full flex flex-col md:flex-row md:items-end justify-between gap-6">
+        {/* Hero Bottom: Brand Statement & Actions */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 sm:pb-16 w-full flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl text-right">
-            <p className="text-xs sm:text-sm text-neutral-300 font-sans leading-relaxed">
-              في العاني للفلاتر نوفر منظومة ترشيح أصلية متكاملة للسيارات والشاحنات والمولدات والمعدات الثقيلة لأشهر الماركات العالمية (Mann, Perkins, Fleetguard, Donaldson, ASAS, MAK) مع مطابقة هندسية دقيقة لمواصفات المصنع OEM واستشارات فنية مباشرة.
+            <p className="text-xs sm:text-sm text-white/95 font-sans leading-7">
+              العاني للفلتر يوفر لك فلاتر ذات جودة عالية جدا ومن مناشيء رصينة ومعتمده عالميا . نحن نعمل على الحفاظ على محركات السيارات بتوفير اجود انواع الفلاتر . خبرتنا في هذا المجال لأكثر من 35 سنة . نغوص في أدق تفاصيل صناعة الفلاتر لكي نوفر للزبائن مايرضيهم. يمكنكم الحصول على منتجاتنا في جميع أنحاء العراق من الشمال إلى الجنوب . ونحاول جاهدين لتوفير الأصناف الجديدة من الفلاتر للمكائن الحديثة
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
               href="#catalog"
-              className="px-6 py-3 bg-white text-black hover:bg-neutral-200 text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2 transition"
+              className="px-6 py-3 bg-white text-[#004bb5] hover:bg-neutral-100 text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2 transition"
             >
               <span>استعراض كتالوج الفلاتر</span>
               <svg className="w-3.5 h-3.5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -392,7 +392,7 @@ export default function HalcyonStorefrontPage() {
 
             <a
               href="#oem-lookup"
-              className="px-6 py-3 border border-white text-white hover:bg-white hover:text-black text-xs sm:text-sm font-mono-code font-bold uppercase tracking-wider transition"
+              className="px-6 py-3 border border-white text-white hover:bg-white hover:text-[#004bb5] text-xs sm:text-sm font-mono-code font-bold uppercase tracking-wider transition"
             >
               مطابقة كود القطعة OEM
             </a>
@@ -419,13 +419,19 @@ export default function HalcyonStorefrontPage() {
               id="catalogSearchInput"
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setCurrentPage(1);
+              }}
               placeholder="ابحث برقم القطعة (مثل SP 1450 أو CF 233) أو نوع المحرك..."
               className="w-full pr-10 pl-10 py-2.5 text-xs sm:text-sm bg-neutral-50 border border-neutral-200 focus:bg-white focus:border-black focus:outline-none transition rounded-none font-mono-code placeholder:font-sans placeholder:text-neutral-400"
             />
             {searchQuery && (
               <button
-                onClick={() => setSearchQuery("")}
+                onClick={() => {
+                  setSearchQuery("");
+                  setCurrentPage(1);
+                }}
                 className="absolute inset-y-0 left-0 pl-3 flex items-center text-xs text-neutral-400 hover:text-black font-mono-code"
               >
                 مسح
@@ -468,6 +474,7 @@ export default function HalcyonStorefrontPage() {
                         key={cat}
                         onClick={() => {
                           setActiveCategory(cat);
+                          setCurrentPage(1);
                           setIsCategoryDropdownOpen(false);
                           triggerHaptic("light");
                         }}
@@ -496,6 +503,7 @@ export default function HalcyonStorefrontPage() {
               <button
                 onClick={() => {
                   setActiveCategory("الكل");
+                  setCurrentPage(1);
                   triggerHaptic("light");
                 }}
                 className="hover:text-neutral-300 font-bold"
@@ -521,6 +529,7 @@ export default function HalcyonStorefrontPage() {
               onClick={() => {
                 setSearchQuery("");
                 setActiveCategory("الكل");
+                setCurrentPage(1);
               }}
               className="halcyon-btn-outline px-5 py-2 text-xs font-bold"
             >
@@ -528,68 +537,121 @@ export default function HalcyonStorefrontPage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
-            {filteredProducts.map((product) => {
-              const partNumber = product.part_number || product.title.split(" ").pop() || "AL-ANI";
-              const cleanType = product.clean_type || product.type?.replace(/^فلاتر\s+/, "فلتر ") || "فلتر أصلي";
+          <div className="space-y-8">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+              {paginatedProducts.map((product) => {
+                const partNumber = product.part_number || product.title.split(" ").pop() || "Alani";
+                const cleanType = product.clean_type || product.type?.replace(/^فلاتر\s+/, "فلتر ") || "فلتر أصلي";
 
-              return (
-                <div
-                  key={product.id}
-                  className="bg-white border border-neutral-200 group flex flex-col justify-between hover:border-black transition-all duration-300 relative"
-                >
-                  {/* Top Image Container */}
+                return (
                   <div
-                    onClick={() => setSelectedProduct(product)}
-                    className="aspect-square bg-white p-4 relative overflow-hidden flex items-center justify-center cursor-pointer border-b border-neutral-100"
+                    key={product.id}
+                    className="bg-white border border-neutral-200 group flex flex-col justify-between hover:border-black transition-all duration-300 relative"
                   >
-                    <Image
-                      src={product.image_url || "/products/oil-filter.svg"}
-                      alt={product.title}
-                      width={500}
-                      height={500}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  {/* Body Content */}
-                  <div className="p-3.5 sm:p-4 flex flex-col flex-1 justify-between gap-3 text-right">
-                    <div className="space-y-1">
-                      <span className="text-[10px] sm:text-[11px] font-mono-code text-neutral-500 uppercase block">
-                        {cleanType}
-                      </span>
-
-                      {/* Bold Part Number */}
-                      <h3
-                        onClick={() => setSelectedProduct(product)}
-                        className="font-black text-sm sm:text-base text-[#111111] font-mono-code cursor-pointer hover:underline tracking-tight"
-                      >
-                        {partNumber}
-                      </h3>
-
-                      <p className="text-[11px] text-neutral-600 line-clamp-1">
-                        {product.title}
-                      </p>
+                    {/* Top Image Container */}
+                    <div
+                      onClick={() => setSelectedProduct(product)}
+                      className="aspect-square bg-white p-4 relative overflow-hidden flex items-center justify-center cursor-pointer border-b border-neutral-100"
+                    >
+                      <Image
+                        src={product.image_url || "/products/oil-filter.svg"}
+                        alt={product.title}
+                        width={500}
+                        height={500}
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
                     </div>
 
-                    {/* View Details / Inquire Button (No Price) */}
-                    <div className="pt-2 border-t border-neutral-100 flex items-center justify-between gap-2">
-                      <span className="font-mono-code text-[11px] text-neutral-400">
-                        كود: {partNumber}
-                      </span>
+                    {/* Body Content */}
+                    <div className="p-3.5 sm:p-4 flex flex-col flex-1 justify-between gap-3 text-right">
+                      <div className="space-y-1">
+                        <span className="text-[10px] sm:text-[11px] font-mono-code text-neutral-500 uppercase block">
+                          {cleanType}
+                        </span>
 
+                        {/* Bold Part Number */}
+                        <h3
+                          onClick={() => setSelectedProduct(product)}
+                          className="font-black text-sm sm:text-base text-[#111111] font-mono-code cursor-pointer hover:underline tracking-tight"
+                        >
+                          {partNumber}
+                        </h3>
+
+                        <p className="text-[11px] text-neutral-600 line-clamp-1">
+                          {product.title}
+                        </p>
+                      </div>
+
+                      {/* View Details / Inquire Button (No Price) */}
+                      <div className="pt-2 border-t border-neutral-100 flex items-center justify-between gap-2">
+                        <span className="font-mono-code text-[11px] text-neutral-400">
+                          كود: {partNumber}
+                        </span>
+
+                        <button
+                          onClick={() => setSelectedProduct(product)}
+                          className="bg-black text-white hover:bg-neutral-800 text-[11px] sm:text-xs font-semibold px-3 py-1.5 rounded-none transition active:scale-95 shrink-0"
+                        >
+                          الماركات ↗
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Pagination Bar */}
+            {totalPages > 1 && (
+              <div className="bg-white border border-neutral-200 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p className="text-xs text-neutral-500 font-mono-code">
+                  صفحة <span className="font-bold text-black">{safePage}</span> من{" "}
+                  <span className="font-bold text-black">{totalPages}</span> • عرض{" "}
+                  {startIndex + 1}–{Math.min(startIndex + ITEMS_PER_PAGE, filteredProducts.length)} من{" "}
+                  {filteredProducts.length} فلتر
+                </p>
+
+                <div className="flex items-center gap-1.5 flex-wrap justify-center">
+                  <button
+                    type="button"
+                    onClick={() => handlePageChange(safePage - 1)}
+                    disabled={safePage === 1}
+                    className="px-3 py-1.5 border border-neutral-300 text-xs font-bold text-black hover:border-black disabled:opacity-35 disabled:hover:border-neutral-300 transition cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    السابق
+                  </button>
+
+                  {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => {
+                    const isCurrent = pageNum === safePage;
+                    return (
                       <button
-                        onClick={() => setSelectedProduct(product)}
-                        className="bg-black text-white hover:bg-neutral-800 text-[11px] sm:text-xs font-semibold px-3 py-1.5 rounded-none transition active:scale-95 shrink-0"
+                        key={pageNum}
+                        type="button"
+                        onClick={() => handlePageChange(pageNum)}
+                        aria-current={isCurrent ? "page" : undefined}
+                        className={`min-w-[36px] h-8 px-2.5 text-xs font-mono-code font-bold border transition cursor-pointer ${
+                          isCurrent
+                            ? "bg-[#004bb5] text-white border-[#004bb5]"
+                            : "bg-white text-black border-neutral-300 hover:border-black"
+                        }`}
                       >
-                        الماركات ↗
+                        {pageNum}
                       </button>
-                    </div>
-                  </div>
+                    );
+                  })}
+
+                  <button
+                    type="button"
+                    onClick={() => handlePageChange(safePage + 1)}
+                    disabled={safePage === totalPages}
+                    className="px-3 py-1.5 border border-neutral-300 text-xs font-bold text-black hover:border-black disabled:opacity-35 disabled:hover:border-neutral-300 transition cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    التالي
+                  </button>
                 </div>
-              );
-            })}
+              </div>
+            )}
           </div>
         )}
       </section>
@@ -722,7 +784,7 @@ export default function HalcyonStorefrontPage() {
           </div>
 
           <div className="border-t border-neutral-200 mt-12 pt-6 font-mono-code text-[11px] text-neutral-400 text-center">
-            AL ANI FILTERS • BAGHDAD, IRAQ
+            Alani FILTERS • BAGHDAD, IRAQ
           </div>
         </div>
       </footer>
