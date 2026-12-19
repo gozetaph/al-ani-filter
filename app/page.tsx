@@ -15,10 +15,10 @@ export default function HalcyonStorefrontPage() {
   const [splashFading, setSplashFading] = useState(false);
 
   useEffect(() => {
-    // Splash animation sequence: A in center -> slides to side -> text pops out -> fade
-    const t1 = setTimeout(() => setSplashRevealed(true), 600);
-    const t2 = setTimeout(() => setSplashFading(true), 2400);
-    const t3 = setTimeout(() => setShowSplash(false), 3100);
+    // Smooth, uniform splash sequence on solid brand blue
+    const t1 = setTimeout(() => setSplashRevealed(true), 350);
+    const t2 = setTimeout(() => setSplashFading(true), 1750);
+    const t3 = setTimeout(() => setShowSplash(false), 2300);
 
     return () => {
       clearTimeout(t1);
@@ -31,7 +31,6 @@ export default function HalcyonStorefrontPage() {
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState("الكل");
   const [searchQuery, setSearchQuery] = useState("");
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -203,16 +202,14 @@ export default function HalcyonStorefrontPage() {
     <div className="min-h-screen bg-[#f8f8f8] text-[#111111] flex flex-col antialiased selection:bg-[#111111] selection:text-white">
 
       {/* ========================================================== */}
-      {/* APPLE SPLASH SCREEN ANIMATION (A SLIDES -> TEXT)           */}
+      {/* SPLASH SCREEN (Uniform Brand Blue Blend)                   */}
       {/* ========================================================== */}
       {showSplash && (
         <div
-          className={`fixed inset-0 z-[100] bg-[#004bb5] flex items-center justify-center p-6 transition-all duration-700 ease-in-out ${splashFading ? "opacity-0 scale-105 blur-md pointer-events-none" : "opacity-100 scale-100"
-            }`}
+          className={`fixed inset-0 z-[100] bg-[#004bb5] flex items-center justify-center p-6 transition-opacity duration-500 ease-out ${
+            splashFading ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
         >
-          {/* Subtle Water Glow */}
-          <div className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-white/10 blur-3xl animate-pulse pointer-events-none" />
-
           {/* Center Lockup Container */}
           <div className="relative z-10 flex items-center justify-center" dir="ltr">
             {/* Mark A */}
@@ -222,22 +219,23 @@ export default function HalcyonStorefrontPage() {
                 alt="A"
                 width={130}
                 height={130}
-                className="h-20 sm:h-28 md:h-32 w-auto object-contain drop-shadow-2xl"
+                className="h-20 sm:h-28 md:h-32 w-auto object-contain"
                 priority
               />
             </div>
 
             {/* Arabic Calligraphy "العاني للفلاتر" */}
             <div
-              className={`overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center shrink-0 ${splashRevealed ? "max-w-[500px] opacity-100" : "max-w-0 opacity-0"
-                }`}
+              className={`overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] flex items-center shrink-0 ${
+                splashRevealed ? "max-w-[340px] sm:max-w-[500px] opacity-100" : "max-w-0 opacity-0"
+              }`}
             >
               <Image
                 src="/logo_text_trans.png"
                 alt="العاني للفلاتر"
                 width={280}
                 height={100}
-                className="h-16 sm:h-24 md:h-28 w-auto max-w-none object-contain pl-3 sm:pl-5 drop-shadow-2xl"
+                className="h-16 sm:h-24 md:h-28 w-auto max-w-none object-contain pl-3 sm:pl-5"
                 priority
               />
             </div>
@@ -246,153 +244,97 @@ export default function HalcyonStorefrontPage() {
       )}
 
       {/* ========================================================== */}
-      {/* 2. MAIN NAVBAR (Height: 48px desktop / 44px mobile)        */}
+      {/* 2. MAIN NAVBAR (Height: 48px)                              */}
       {/* ========================================================== */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200 px-4 sm:px-8 h-12 flex items-center justify-between transition-all">
-
-        {/* Left: Brand Identity (العاني للفلاتر) */}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-1.5 text-neutral-800 hover:text-black focus:outline-none"
-            aria-label="القائمة"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
-            </svg>
-          </button>
-
-          <Link href="/" className="flex items-center gap-2.5 group">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200 transition-all">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-12 flex items-center justify-between gap-3">
+          {/* Right: Brand Identity (العاني للفلاتر) */}
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
             <Image
               src="/logo_a_blue_trans.png"
               alt="العاني"
               width={28}
               height={28}
-              className="h-6 sm:h-7 w-auto object-contain transition-transform group-hover:scale-105"
+              className="h-7 w-auto object-contain transition-transform group-hover:scale-105"
             />
-            <div className="flex flex-col">
-              <span className="font-extrabold text-sm sm:text-base tracking-tight leading-none text-[#111111]">
-                العاني للفلاتر
-              </span>
-              <span className="text-[9px] font-mono-code text-neutral-500 tracking-wider">
-                Alani FILTERS • CATALOG
-              </span>
-            </div>
+            <span className="font-extrabold text-sm sm:text-base tracking-tight leading-none text-[#111111]">
+              العاني للفلاتر
+            </span>
           </Link>
-        </div>
 
-        {/* Center: Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-semibold tracking-normal text-neutral-700">
-          <a href="#catalog" className="hover:text-black transition">كتالوج الفلاتر</a>
-          <a href="#oem-lookup" className="hover:text-black transition">الماركات وأرقام OEM</a>
-          <a href="#faq" className="hover:text-black transition">الأسئلة الشائعة</a>
-        </nav>
+          {/* Center: Desktop Nav Links */}
+          <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-semibold tracking-normal text-neutral-700">
+            <a href="#catalog" className="hover:text-black transition">كتالوج الفلاتر</a>
+            <a href="#oem-lookup" className="hover:text-black transition">الماركات وأرقام OEM</a>
+            <a href="#faq" className="hover:text-black transition">الأسئلة الشائعة</a>
+          </nav>
 
-        {/* Right: Actions (Direct WhatsApp CTA instead of Cart) */}
-        <div className="flex items-center gap-2 sm:gap-4">
-          <button
-            onClick={() => {
-              const input = document.getElementById("catalogSearchInput");
-              input?.focus();
-            }}
-            className="hidden sm:flex items-center gap-1.5 text-xs text-neutral-600 hover:text-black px-2.5 py-1.5 rounded border border-transparent hover:border-neutral-200 transition"
-          >
-            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <span className="font-mono-code text-[11px]">بحث</span>
-          </button>
-
-          <a
-            href="https://wa.me/9647901526221?text=مرحباً العاني للفلاتر، أود الاستفسار عن توفر فلتر"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 bg-emerald-600 text-white px-3 sm:px-4 py-1.5 rounded-none text-xs font-semibold hover:bg-emerald-700 transition active:scale-95"
-          >
-            <svg className="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.698.077-1.116-.062-.26-.086-.594-.216-1.026-.406-1.808-.795-2.984-2.617-3.076-2.739-.088-.121-.734-.977-.734-1.86 0-.884.464-1.32.63-1.498.167-.179.365-.224.487-.224.122 0 .243.001.35.006.112.006.262-.043.41.312.152.365.518 1.265.564 1.357.045.091.076.197.015.318-.061.121-.091.197-.182.303-.091.107-.193.238-.276.321-.091.091-.186.19-.08.373.107.182.474.782 1.018 1.267.701.624 1.292.818 1.474.909.182.091.289.076.395-.046.107-.121.456-.532.578-.715.121-.182.243-.152.41-.091.167.061 1.062.502 1.244.593.182.091.304.137.35.213.045.076.045.441-.099.846z" />
-            </svg>
-            <span>استفسار واتساب</span>
-          </a>
-        </div>
-      </header>
-
-      {/* Mobile Drawer Menu */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[85px] z-30 bg-white border-b border-neutral-200 shadow-xl px-6 py-6 flex flex-col gap-4 animate-fadeIn">
-          <div className="flex flex-col gap-3 font-semibold text-sm">
-            <a
-              href="#catalog"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="py-2 border-b border-neutral-100 flex items-center justify-between"
+          {/* Left: Actions (Search + Direct WhatsApp CTA) */}
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+            <button
+              onClick={() => {
+                const input = document.getElementById("catalogSearchInput");
+                input?.focus();
+              }}
+              className="hidden sm:flex items-center gap-1.5 text-xs text-neutral-600 hover:text-black px-2.5 py-1.5 rounded border border-transparent hover:border-neutral-200 transition"
             >
-              <span>كتالوج الفلاتر الكامل</span>
-              <span className="font-mono-code text-xs text-neutral-400">{products.length} قطعة</span>
-            </a>
-            <a
-              href="#oem-lookup"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="py-2 border-b border-neutral-100"
-            >
-              مطابقة أرقام OEM والماركات
-            </a>
-            <a
-              href="#faq"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="py-2 border-b border-neutral-100"
-            >
-              الأسئلة الشائعة
-            </a>
-          </div>
-          <div className="pt-2 flex flex-col gap-2">
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span className="font-mono-code text-[11px]">بحث</span>
+            </button>
+
             <a
               href="https://wa.me/9647901526221?text=مرحباً العاني للفلاتر، أود الاستفسار عن توفر فلتر"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full text-center py-2.5 bg-emerald-600 text-white text-xs font-bold rounded-none"
+              className="flex items-center gap-1.5 bg-emerald-600 text-white px-3 sm:px-4 py-1.5 rounded-none text-xs font-semibold hover:bg-emerald-700 transition active:scale-95"
             >
-              تواصل عبر واتساب المباشر
+              <svg className="w-3.5 h-3.5 text-white shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.698.077-1.116-.062-.26-.086-.594-.216-1.026-.406-1.808-.795-2.984-2.617-3.076-2.739-.088-.121-.734-.977-.734-1.86 0-.884.464-1.32.63-1.498.167-.179.365-.224.487-.224.122 0 .243.001.35.006.112.006.262-.043.41.312.152.365.518 1.265.564 1.357.045.091.076.197.015.318-.061.121-.091.197-.182.303-.091.107-.193.238-.276.321-.091.091-.186.19-.08.373.107.182.474.782 1.018 1.267.701.624 1.292.818 1.474.909.182.091.289.076.395-.046.107-.121.456-.532.578-.715.121-.182.243-.152.41-.091.167.061 1.062.502 1.244.593.182.091.304.137.35.213.045.076.045.441-.099.846z" />
+              </svg>
+              <span>استفسار واتساب</span>
             </a>
           </div>
         </div>
-      )}
+      </header>
 
       {/* ========================================================== */}
       {/* 3. HERO SECTION (العاني للفلاتر)                           */}
       {/* ========================================================== */}
-      <section className="relative w-full min-h-[85vh] md:min-h-screen bg-[#004bb5] flex flex-col justify-between">
+      <section className="relative w-full min-h-[calc(100svh-48px)] bg-[#004bb5] flex flex-col justify-between gap-8 sm:gap-12">
         {/* Hero Top Title */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-12 sm:pt-20 w-full text-right">
-          <h1 className="text-white text-5xl sm:text-7xl lg:text-9xl font-black tracking-tight leading-[0.98]">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-16 w-full text-right space-y-4 sm:space-y-6">
+          <h1 className="text-white text-4xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[1.22]">
             العاني للفلاتر
-            <span className="block text-xl sm:text-3xl lg:text-4xl font-sans font-bold text-white/90 mt-4 tracking-normal">
-              فلاتر أصلية. أداء يدوم لأقسى الظروف.
-            </span>
           </h1>
+          <p className="text-lg sm:text-3xl lg:text-4xl font-sans font-bold text-white/90 leading-relaxed tracking-normal">
+            فلاتر أصلية. أداء يدوم لأقسى الظروف.
+          </p>
         </div>
 
         {/* Hero Bottom: Brand Statement & Actions */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-12 sm:pb-16 w-full flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-10 sm:pb-16 w-full flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl text-right">
-            <p className="text-xs sm:text-sm text-white/95 font-sans leading-7">
-              العاني للفلتر يوفر لك فلاتر ذات جودة عالية جدا ومن مناشيء رصينة ومعتمده عالميا . نحن نعمل على الحفاظ على محركات السيارات بتوفير اجود انواع الفلاتر . خبرتنا في هذا المجال لأكثر من 35 سنة . نغوص في أدق تفاصيل صناعة الفلاتر لكي نوفر للزبائن مايرضيهم. يمكنكم الحصول على منتجاتنا في جميع أنحاء العراق من الشمال إلى الجنوب . ونحاول جاهدين لتوفير الأصناف الجديدة من الفلاتر للمكائن الحديثة
+            <p className="text-[13px] sm:text-sm text-white/95 font-sans leading-7">
+              العاني للفلتر يوفر لك فلاتر ذات جودة عالية جدا ومن مناشيء رصينة ومعتمده عالميا. نحن نعمل على الحفاظ على محركات السيارات بتوفير اجود انواع الفلاتر. خبرتنا في هذا المجال لأكثر من 35 سنة. نغوص في أدق تفاصيل صناعة الفلاتر لكي نوفر للزبائن مايرضيهم. يمكنكم الحصول على منتجاتنا في جميع أنحاء العراق من الشمال إلى الجنوب. ونحاول جاهدين لتوفير الأصناف الجديدة من الفلاتر للمكائن الحديثة.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
             <a
               href="#catalog"
-              className="px-6 py-3 bg-white text-[#004bb5] hover:bg-neutral-100 text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2 transition"
+              className="w-full sm:w-auto px-6 py-3 bg-white text-[#004bb5] hover:bg-neutral-100 text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition"
             >
               <span>استعراض كتالوج الفلاتر</span>
-              <svg className="w-3.5 h-3.5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-3.5 h-3.5 rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </a>
 
             <a
               href="#oem-lookup"
-              className="px-6 py-3 border border-white text-white hover:bg-white hover:text-[#004bb5] text-xs sm:text-sm font-mono-code font-bold uppercase tracking-wider transition"
+              className="w-full sm:w-auto px-6 py-3 border border-white text-white hover:bg-white hover:text-[#004bb5] text-xs sm:text-sm font-mono-code font-bold uppercase tracking-wider inline-flex items-center justify-center transition"
             >
               مطابقة كود القطعة OEM
             </a>
@@ -463,7 +405,7 @@ export default function HalcyonStorefrontPage() {
                   className="fixed inset-0 z-20"
                   onClick={() => setIsCategoryDropdownOpen(false)}
                 />
-                <div className="absolute right-0 top-full mt-1.5 w-64 bg-white border border-neutral-300 shadow-xl z-30 py-1 text-right divide-y divide-neutral-100 animate-fadeIn">
+                <div className="absolute right-0 top-full mt-1.5 w-full sm:w-64 bg-white border border-neutral-300 shadow-xl z-30 py-1 text-right divide-y divide-neutral-100 animate-fadeIn">
                   {categories.map((cat) => {
                     const count = products.filter((p) =>
                       cat === "الكل" ? true : (p.type || p.category || "").includes(cat.replace("فلاتر ", ""))
@@ -481,10 +423,10 @@ export default function HalcyonStorefrontPage() {
                         className={`w-full px-4 py-2.5 text-xs flex items-center justify-between font-mono-code transition text-right ${isSelected ? "bg-black text-white font-bold" : "text-neutral-700 hover:bg-neutral-50"
                           }`}
                       >
+                        <span className="font-sans">{cat}</span>
                         <span className={`text-[10px] px-1.5 py-0.5 ${isSelected ? "bg-white text-black font-bold" : "bg-neutral-100 text-neutral-500"}`}>
                           {count}
                         </span>
-                        <span className="font-sans">{cat}</span>
                       </button>
                     );
                   })}
@@ -584,8 +526,8 @@ export default function HalcyonStorefrontPage() {
                       </div>
 
                       {/* View Details / Inquire Button (No Price) */}
-                      <div className="pt-2 border-t border-neutral-100 flex items-center justify-between gap-2">
-                        <span className="font-mono-code text-[11px] text-neutral-400">
+                      <div className="pt-2 border-t border-neutral-100 flex items-center justify-between gap-2 min-w-0">
+                        <span className="font-mono-code text-[11px] text-neutral-400 truncate">
                           كود: {partNumber}
                         </span>
 
