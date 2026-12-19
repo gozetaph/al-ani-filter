@@ -306,10 +306,12 @@ export default function HalcyonStorefrontPage() {
         {/* Hero Top Title */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-16 w-full text-right">
           <h1 className="text-white text-4xl sm:text-6xl lg:text-8xl font-black tracking-normal leading-[1.5] pb-2 sm:pb-4">
-            العاني للفلاتر
+            العاني للفلتر
           </h1>
-          <p className="mt-6 sm:mt-10 text-lg sm:text-3xl lg:text-4xl font-sans font-bold text-white/90 leading-relaxed tracking-normal">
-            فلاتر أصلية. أداء يدوم لأقسى الظروف.
+          <p className="mt-6 sm:mt-10 text-lg sm:text-2xl lg:text-3xl font-sans font-bold text-white/90 leading-relaxed tracking-normal">
+            فلاتر للسيارات والمكائن والمولدات والاليات.
+            <br />
+            فلاتر ذات جودة عالية جدا.
           </p>
         </div>
 
